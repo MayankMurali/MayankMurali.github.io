@@ -1,435 +1,763 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title>Mayank Murali | Computational Genomics Researcher</title>
-    <meta name="description" content="Computational Associate at the Broad Institute of MIT and Harvard working on statistical and computational genomics — GWAS, polygenic risk scores, LDSC heritability, and single-cell genomics for cardiometabolic disease research." />
-    <meta name="keywords" content="computational biology, statistical genetics, GWAS, polygenic risk scores, LDSC heritability, population genetics, single-cell ATAC-seq, bioinformatics, genomics, Broad Institute" />
-    <meta name="author" content="Mayank Murali" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="canonical" href="https://mayankmurali.github.io/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayank Murali | Computational Genomics Researcher</title>
 
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="css/images/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="css/images/favicon-16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="css/images/apple-touch-icon.png">
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mayankmurali.github.io/" />
-    <meta property="og:title" content="Mayank Murali | Computational Genomics Researcher" />
-    <meta property="og:description" content="Computational Associate at the Broad Institute of MIT and Harvard working on statistical and computational genomics — GWAS, polygenic risk scores, LDSC heritability, and single-cell genomics for cardiometabolic disease research." />
-    <meta property="og:image" content="https://mayankmurali.github.io/css/images/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+  <!-- Open Graph / Twitter -->
+  <meta name="description" content="Computational Associate II at the Broad Institute of MIT and Harvard working on statistical and computational genomics — GWAS, polygenic risk scores, LDSC heritability, and single-cell genomics for cardiometabolic disease." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mayankmurali.github.io/" />
+  <meta property="og:title" content="Mayank Murali | Computational Genomics Researcher" />
+  <meta property="og:description" content="Computational Associate II at the Broad Institute of MIT and Harvard." />
+  <meta property="og:image" content="https://mayankmurali.github.io/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mayank Murali | Computational Genomics Researcher" />
-    <meta name="twitter:description" content="Computational Associate at the Broad Institute of MIT and Harvard working on statistical and computational genomics — GWAS, polygenic risk scores, LDSC heritability, and single-cell genomics for cardiometabolic disease research." />
-    <meta name="twitter:image" content="https://mayankmurali.github.io/css/images/og-image.png" />
-
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <script src="js/animations.js" defer></script>
+  <!-- Typography: Plus Jakarta Sans + DM Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
-    <!-- Fixed Top Navigation -->
-    <nav class="top-nav">
-        <div class="nav-container">
-            <a href="#landing-page" class="nav-logo">MM</a>
-            <ul class="nav-links">
-                <li><a href="#landing-page">HOME</a></li>
-                <li><a href="#about-page">ABOUT</a></li>
-                <li><a href="#experience-page">EXPERIENCE</a></li>
-                <li><a href="#research-page">RESEARCH</a></li>
-                <li><a href="#projects-page">PROJECTS</a></li>
-                <li><a href="#education-page">EDUCATION</a></li>
-                <li><a href="https://www.linkedin.com/in/mayankmurali" target="_blank">CONTACT</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+
+<body class="bg-white text-[#141b1b] antialiased overflow-x-hidden selection:bg-[#193f40]/15 selection:text-[#193f40]">
+
+  <!-- ==================== 3D Z-AXIS CAMERA FLY-THROUGH & MM MONOGRAM HANDOFF STAGE ==================== -->
+  <div id="hero-intro-stage" aria-hidden="true" class="fixed inset-0 z-[90] pointer-events-none overflow-hidden">
+    <div id="hero-intro-backdrop" class="absolute inset-0 bg-[#faf8f4]"></div>
+    <canvas id="hero-intro-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+    <div id="intro-mm-mark" class="absolute inset-0 flex items-center justify-center">
+      <span id="intro-mm-pill" class="intro-mm-pill">MM</span>
+    </div>
+  </div>
+
+  <!-- Floating Pill Navigation with Sliding Active Indicator + MM Handoff Target -->
+  <header id="top-nav" class="fixed top-5 inset-x-0 z-50 flex justify-center px-4 transition-transform duration-300">
+    <nav id="nav-shell" class="flex items-center justify-between gap-2 sm:gap-5 px-5 py-2.5 rounded-full bg-[#193f40]/95 backdrop-blur-md text-white shadow-lg border border-white/10">
+      <a id="nav-mm-logo" href="#landing" class="font-extrabold tracking-wider text-base text-white hover:text-[#cbe8e8] transition px-1">
+        MM
+      </a>
+
+      <div id="nav-links-wrap" class="relative hidden md:flex items-center gap-1 text-[14px] font-medium text-white/85">
+        <span id="nav-pill-indicator"
+              class="absolute top-0 left-0 h-full rounded-full bg-white/16 pointer-events-none opacity-0 transition-opacity duration-200"></span>
+        <a href="#about" data-section="about" class="nav-track-link relative z-10 px-3.5 py-1.5 rounded-full hover:text-white transition">About</a>
+        <a href="#work" data-section="work" class="nav-track-link relative z-10 px-3.5 py-1.5 rounded-full hover:text-white transition">Work</a>
+        <a href="#places" data-section="places" class="nav-track-link relative z-10 px-3.5 py-1.5 rounded-full hover:text-white transition">Trajectory</a>
+        <a href="#scholar" data-section="scholar" class="nav-track-link relative z-10 px-3.5 py-1.5 rounded-full hover:text-white transition">Writing</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="/lab.html"
+           class="inline-flex items-center gap-1.5 text-[13px] font-semibold px-3.5 py-1.5 rounded-full bg-[#c25e3e] text-white hover:bg-[#d46b49] transition">
+          <span>Lab</span>
+          <span aria-hidden="true">✦</span>
+        </a>
+        <button type="button" data-open-cv-modal
+                class="text-[13.5px] font-semibold px-4 py-1.5 rounded-full bg-white text-[#193f40] hover:bg-[#faf8f4] cursor-pointer transition">
+          Resume
+        </button>
+      </div>
     </nav>
+  </header>
 
-    <!-- Landing Page Section -->
-    <div id="landing-page" class="section">
-        <div id="bg"></div>
-        <div id="main">
-            <header id="header">
-                <h1>Mayank Murali</h1>
-                <p>Computational Associate II &nbsp;&bull;&nbsp; Broad Institute of MIT and Harvard</p>
-                <nav>
-                    <ul>
-                        <li><a href="https://www.linkedin.com/in/mayankmurali" class="icon fab fa-linkedin" target="_blank"><span class="label">LinkedIn</span></a></li>
-                        <li><a href="https://github.com/MayankMurali" class="icon fab fa-github" target="_blank"><span class="label">Github</span></a></li>
-                        <li><a href="mailto:mayankmurali12@gmail.com" class="icon fas fa-envelope"><span class="label">Email</span></a></li>
-                        <li><a href="docs/Resume_MayankMurali_2026.pdf" download class="icon fas fa-file-pdf"><span class="label">Resume</span></a></li>
-                        <li><a href="#about-page" class="icon fas fa-arrow-down"><span class="label">Scroll Down</span></a></li>
-                    </ul>
-                </nav>
-            </header>
+  <!-- ==================== 1. PURE WHITE LANDING HERO (WITH 3D SCROLL DEPTH HANDOFF) ==================== -->
+  <section id="landing" class="hero-depth-viewport relative min-h-screen bg-white overflow-hidden">
+    <div id="landing-depth-plate" class="landing-depth-plate relative min-h-screen w-full bg-white flex flex-col items-center justify-start pt-28 sm:pt-34 pb-[255px] sm:pb-[330px] px-6">
+      <!-- Subtle Peripheral Dot-Lens Field -->
+      <canvas id="hero-ambient-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <!-- Your Signature Scrolling Central Dogma Panorama (bg.jpg) -->
+      <div id="hero-panorama-wrap" class="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+        <div id="hero-panorama" class="hero-panorama"></div>
+      </div>
+
+      <!-- Centered Hero Typography & 6 Circular Gaussian Dock Buttons -->
+      <div id="hero-content-3d" class="relative z-10 max-w-4xl mx-auto text-center">
+        <h1 id="hero-title" class="hero-split text-[clamp(3.1rem,6.3vw,5.4rem)] font-extrabold text-[#121818] leading-[1.28] pb-2 select-none">
+          Mayank Murali
+        </h1>
+        <p class="hero-split mt-1 text-[clamp(1.15rem,1.8vw,1.48rem)] text-[#455353] font-normal">
+          Computational Associate II &nbsp;&bull;&nbsp; Broad Institute of MIT and Harvard
+        </p>
+
+        <!-- 6 Classic Circular Buttons with Contextual Readout -->
+        <nav id="hero-dock" aria-label="Primary links" class="hero-buttons mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+          <a href="https://www.linkedin.com/in/mayankmurali" target="_blank" rel="noopener"
+             data-dock-hint="linkedin.com/in/mayankmurali · Connect on LinkedIn ↗"
+             class="hero-icon-link dock-item">
+            <span class="hero-icon-circle">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </span>
+            <span class="hero-icon-label text-[12.5px] font-semibold tracking-wider uppercase">LinkedIn</span>
+          </a>
+
+          <a href="https://github.com/MayankMurali" target="_blank" rel="noopener"
+             data-dock-hint="github.com/MayankMurali · Biosurfer & long-read genomics code ↗"
+             class="hero-icon-link dock-item">
+            <span class="hero-icon-circle">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            </span>
+            <span class="hero-icon-label text-[12.5px] font-semibold tracking-wider uppercase">GitHub</span>
+          </a>
+
+          <a href="https://scholar.google.com/citations?user=NHhlJkgAAAAJ&hl=en" target="_blank" rel="noopener"
+             data-dock-hint="Google Scholar · Genome Research, AJHG, RNA Biology & preprints ↗"
+             class="hero-icon-link dock-item">
+            <span class="hero-icon-circle">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+            </span>
+            <span class="hero-icon-label text-[12.5px] font-semibold tracking-wider uppercase">Scholar</span>
+          </a>
+
+          <button type="button" data-copy-email="mayankmurali12@gmail.com"
+                  data-dock-hint="Click to copy mayankmurali12@gmail.com to clipboard"
+                  class="hero-icon-link dock-item" title="Copy email address">
+            <span class="hero-icon-circle">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <span class="hero-icon-label text-[12.5px] font-semibold tracking-wider uppercase">Email</span>
+          </button>
+
+          <button type="button" data-open-cv-modal
+                  data-dock-hint="Credential snapshot & request full CV via email"
+                  class="hero-icon-link dock-item" title="Request full CV">
+            <span class="hero-icon-circle">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zm-5 4h8v1.8H8V13zm0 3.2h5.5V18H8v-1.8z"/></svg>
+            </span>
+            <span class="hero-icon-label text-[12.5px] font-semibold tracking-wider uppercase">Resume</span>
+          </button>
+
+          <a href="#about"
+             data-dock-hint="Scroll down to research mechanisms & DNA trajectory ↓"
+             class="hero-icon-link dock-item">
+            <span class="hero-icon-circle">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14.5-4.5-4.5 1.41-1.41L11 12.67V7h2v5.67l2.09-2.08L16.5 12z"/></svg>
+            </span>
+            <span class="hero-icon-label text-[12.5px] font-semibold tracking-wider uppercase">Explore</span>
+          </a>
+        </nav>
+
+        <!-- Tactile Contextual Dock Micro-Readout Pill -->
+        <div class="mt-4 h-6 flex items-center justify-center pointer-events-none">
+          <span id="hero-dock-readout"
+                class="px-3.5 py-1 rounded-full bg-[#faf8f4] border border-[#e3dfd5] font-mono-code text-[11.5px] text-[#334040] opacity-0 translate-y-1 transition-all duration-200">
+          </span>
         </div>
+      </div>
     </div>
+  </section>
 
-    <!-- About Me Section -->
-    <div id="about-page" class="section">
-        <!-- Dynamic Biology Background -->
-        <div class="biology-bg">
-            <div class="dna-helix dna-1"></div>
-            <div class="dna-helix dna-2"></div>
-            <div class="cell cell-1"></div>
-            <div class="cell cell-2"></div>
-            <div class="cell cell-3"></div>
-            <div class="molecule molecule-1">
-                <div class="atom"></div>
-                <div class="atom"></div>
-                <div class="atom"></div>
-            </div>
-            <div class="molecule molecule-2">
-                <div class="atom"></div>
-                <div class="atom"></div>
-            </div>
-            <div class="neuron neuron-1"></div>
-            <div class="neuron neuron-2"></div>
-            <div class="helix-strand strand-1"></div>
-            <div class="helix-strand strand-2"></div>
-            <div class="floating-particle p1"></div>
-            <div class="floating-particle p2"></div>
-            <div class="floating-particle p3"></div>
-            <div class="floating-particle p4"></div>
-            <div class="floating-particle p5"></div>
+  <!-- ==================== 2. STATEMENT + HAIRLINE ISOMETRIC LOCUS DECK ==================== -->
+  <section id="about" class="relative z-10 bg-[#faf8f4] border-t border-[#e8e4da] shadow-[0_-24px_60px_rgba(20,27,27,0.06)] py-24 sm:py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <div class="lg:col-span-7 space-y-7">
+          <p id="scrub-manifesto" class="text-[clamp(1.65rem,2.75vw,2.45rem)] font-bold text-[#141b1b] leading-[1.32] tracking-tight">
+            I study how genetic variation shapes cardiometabolic disease — writing the statistical pipelines and single-cell tools that trace risk alleles to biological mechanisms.
+          </p>
+
+          <p class="reveal-up text-[18.5px] sm:text-[19.5px] text-[#334040] leading-[1.74] max-w-[62ch]">
+            At the <strong>Broad Institute</strong> (Claussnitzer Lab), my work spans biobank genotyping, polygenic risk scoring, and LDSC heritability across Terra and FinnGen, paired with single-cell ATAC-seq in human adipose tissue. Before Cambridge, I built <em>Biosurfer</em> in the Sheynkman Lab at UVA and benchmarked long-read metagenome assemblers for my M.S. in Computer Science at Penn State.
+          </p>
+
+          <div class="reveal-up pt-2 flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-[#193f40] text-white">Python</span>
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-[#193f40] text-white">R</span>
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-[#193f40] text-white">Single-Cell ATAC-seq</span>
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-[#193f40] text-white">GWAS &middot; PRS &middot; LDSC</span>
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-white text-[#193f40] border border-[#dcd7cb]">Nextflow &amp; Docker</span>
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-white text-[#193f40] border border-[#dcd7cb]">Terra &amp; FinnGen</span>
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-white text-[#193f40] border border-[#dcd7cb]">PacBio Long-Read</span>
+            <span class="px-3.5 py-1.5 rounded-full text-[14.5px] font-medium bg-white text-[#193f40] border border-[#dcd7cb]">C++ &middot; Bash &middot; SQL</span>
+          </div>
         </div>
-        <div class="about-container">
-            <h1>About Me</h1>
-            <p>I'm a computational researcher specializing in statistical and computational genomics, currently working as a Computational Associate II at the Broad Institute of MIT and Harvard in the Claussnitzer Lab. My work centers on the genetics of cardiometabolic disease — building pipelines for genotyping, polygenic risk scoring, and LDSC heritability estimation, and using single-cell ATAC-seq to connect GWAS variants to transcription-factor activity in adipose tissue.</p>
-            <p>Before the Broad, I worked in the Sheynkman Lab at the University of Virginia on long-read proteogenomics, where I built Biosurfer, a tool for tracking how alternative splicing reshapes protein isoforms. I hold an M.S. in Computer Science from Penn State, where my thesis benchmarked long-read metagenome assembly tools.</p>
-            <a href="#research-page" class="scroll-link">View My Research <i class="fas fa-arrow-down"></i></a>
+
+        <div class="lg:col-span-5 reveal-up artlist-3d-wrap">
+          <div class="artlist-3d-frame rounded-3xl bg-[#faf8f4] border border-[#e3dfd5] p-5 sm:p-6">
+            <div class="w-full aspect-[5/4] relative">
+              <canvas id="hairline-canvas"
+                      aria-label="Interactive isometric genomic locus deck that responds to pointer movement"
+                      class="w-full h-full block cursor-crosshair"></canvas>
+            </div>
+            <div class="mt-3 pt-3 border-t border-[#e8e4da] flex items-center justify-between gap-3">
+              <p id="hairline-readout" class="text-[13.5px] text-[#4a5858] leading-snug">
+                Glide across the locus plates to inspect regulatory layers.
+              </p>
+              <button id="hairline-tour-btn" type="button"
+                      class="shrink-0 px-3 py-1 rounded-full text-[12.5px] font-medium bg-white border border-[#d8d3c7] text-[#193f40] hover:bg-[#193f40] hover:text-white cursor-pointer transition">
+                Walk tour
+              </button>
+            </div>
+          </div>
         </div>
+
+      </div>
     </div>
+  </section>
 
-    <!-- Work Experience Section -->
-    <div id="experience-page" class="section experience-page">
-        <h1>Work Experience</h1>
-        <div class="experience-card">
-            <img src="css/images/Broad_Institute.svg" alt="Broad Institute Logo">
-            <div class="experience-card-content">
-                <h5>Broad Institute of MIT and Harvard</h5>
-                <p class="sub-header">Computational Associate II &middot; Claussnitzer Lab</p>
-                <p class="duration">Nov 2023 - Present</p>
-                <p class="desc">Building statistical genetics pipelines that connect genetic variation to cardiometabolic disease risk, from genotyping through single-cell functional genomics.</p>
-                <ul>
-                    <li>Developed pipelines for genotyping, polygenic risk score (PRS) calculation, and LDSC heritability estimation on the Terra platform for the lab's in-house biobank.</li>
-                    <li>Conducted large-scale population-genetics analyses on the FinnGen biobank to study the shared genetic and epigenetic basis of type 2 diabetes and cardiometabolic disease.</li>
-                    <li>Built a framework linking genetic variants to transcription-factor motif disruption in adipose tissue, using single-cell ATAC-seq to map variant effects onto cardiometabolic disease risk.</li>
-                </ul>
-            </div>
+  <!-- ==================== 3. WORK + COMP-BIO INTERACTIVE MECHANISMS ==================== -->
+  <section id="work" class="relative z-10 bg-[#f2efe8] border-t border-[#e3dfd5] py-24 sm:py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="flip-heading-wrap">
+          <h2 class="flip-heading text-3xl sm:text-5xl font-extrabold text-[#141b1b]">
+            The work, and what it taught me
+          </h2>
+          <p class="mt-3 text-[18px] text-[#4a5858] max-w-xl">
+            Interactive mechanisms from my genomics tools, or open the <a href="/lab.html" class="font-semibold text-[#193f40] underline decoration-[#193f40]/35 hover:text-[#c25e3e]">Comp-Bio Lab ✦</a> for 3D and single-cell sandboxes.
+          </p>
         </div>
-        <div class="experience-card">
-            <img src="css/images/UVA_logo.svg" alt="University of Virginia Logo">
-            <div class="experience-card-content">
-                <h5>University of Virginia</h5>
-                <p class="sub-header">Senior Data Analyst &middot; <a href="https://med.virginia.edu/sheynkman-lab/" target="_blank">Sheynkman Lab</a></p>
-                <p class="duration">Jul 2022 - Nov 2023</p>
-                <p class="desc">Developed Biosurfer and supporting long-read proteogenomics infrastructure to study protein isoform diversity.</p>
-                <ul>
-                    <li>Developed Biosurfer, a Python framework that uses full-length protein-isoform data from long-read sequencing to catalogue and visualize the alternative-splicing events that drive protein-sequence changes.</li>
-                    <li>Built Python scripts that generate UCSC Genome Browser tracks visualizing abundance-ranked isoforms of genes harboring lead sQTLs.</li>
-                    <li>Ran a Nextflow pipeline with Docker to generate Iso-Seq files.</li>
-                </ul>
-            </div>
+
+        <div class="inline-flex items-center p-1 rounded-full bg-[#e6e2d8] border border-[#dad5c8] self-start md:self-auto">
+          <button id="view-stack-btn" type="button"
+                  class="sim-btn active px-4 py-1.5 rounded-full text-[13.5px] font-semibold text-[#141b1b]">
+            Featured Stack
+          </button>
+          <button id="view-index-btn" type="button"
+                  class="sim-btn px-4 py-1.5 rounded-full text-[13.5px] font-semibold text-[#4a5858]">
+            All Projects (6)
+          </button>
         </div>
-        <div class="experience-card">
-            <img src="css/images/PSU_logo.svg" alt="Penn State Logo">
-            <div class="experience-card-content">
-                <h5>The Pennsylvania State University</h5>
-                <p class="sub-header">Graduate Teaching Assistant</p>
-                <p class="duration">Jan 2020 - Dec 2021</p>
-                <p class="desc">Led instruction for an undergraduate systems programming course.</p>
-                <ul>
-                    <li>Led instruction for Introduction to Systems Programming (CMPSC 311) across 20 credit hours, including tutoring sessions, grading, and mentoring B.S. Engineering students.</li>
-                </ul>
+      </div>
+
+      <!-- VIEW A: STICKY FEATURED STACK -->
+      <div id="work-stack" class="space-y-10 lg:space-y-14">
+
+        <!-- STACK CARD 01: BIOSURFER -->
+        <article class="stack-card surface-card lg:sticky lg:top-24 rounded-3xl p-7 sm:p-11">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-3 text-[13.5px] font-mono-code text-[#5c6b6b]">
+                <span class="px-3 py-1 rounded-full bg-[#193f40] text-white font-medium">01 &middot; Genome Research (2025)</span>
+                <span>Sheynkman Lab, UVA</span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#141b1b] leading-tight">
+                Biosurfer: Tracking how splicing reshapes human proteins
+              </h3>
+
+              <p class="text-[18px] text-[#334040] leading-[1.7] max-w-[60ch]">
+                Long-read sequencing uncovers thousands of novel transcript isoforms, yet predicting how exon changes alter the final amino-acid sequence is surprisingly tricky. I built Biosurfer as an open-source Python package to align and classify transcriptional, splicing, and translational differences across full-length protein isoforms.
+              </p>
+
+              <div class="rounded-2xl bg-[#faf8f4] border border-[#e3dfd5] p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[13.5px] font-semibold text-[#193f40]">
+                    What 35,000+ GENCODE isoform pairs showed:
+                  </span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-splice-mode="canonical"
+                            class="sim-btn active px-3 py-1 rounded-full text-[13px] font-medium border border-[#d4cfc3] bg-white text-[#141b1b]">
+                      Reference
+                    </button>
+                    <button type="button" data-splice-mode="alt-tss"
+                            class="sim-btn px-3 py-1 rounded-full text-[13px] font-medium border border-[#d4cfc3] bg-white text-[#141b1b]">
+                      70% Alt-TSS
+                    </button>
+                    <button type="button" data-splice-mode="frameshift"
+                            class="sim-btn px-3 py-1 rounded-full text-[13px] font-medium border border-[#d4cfc3] bg-white text-[#141b1b]">
+                      72% Frameshift
+                    </button>
+                  </div>
+                </div>
+
+                <svg class="w-full h-22" viewBox="0 0 460 88" fill="none">
+                  <line x1="25" y1="42" x2="435" y2="42" stroke="#cbd2d0" stroke-width="2" stroke-dasharray="4 4" />
+                  <path id="splice-skip-arc" d="M 195 28 Q 268 2 342 28" stroke="#c25e3e" stroke-width="2.2" fill="none" opacity="0" />
+                  <g id="tss-marker" transform="translate(30, 10)">
+                    <path d="M 0 14 L 0 4 L 14 4" stroke="#193f40" stroke-width="2.2" fill="none" />
+                    <polygon points="14,0 21,4 14,8" fill="#193f40" />
+                  </g>
+                  <g id="exon-1">
+                    <rect x="25" y="28" width="72" height="26" rx="6" fill="#193f40" />
+                    <text x="61" y="45" text-anchor="middle" fill="#ffffff" font-size="11" font-family="JetBrains Mono">Exon 1</text>
+                  </g>
+                  <g id="exon-2">
+                    <rect x="130" y="28" width="76" height="26" rx="6" fill="#193f40" />
+                    <text x="168" y="45" text-anchor="middle" fill="#ffffff" font-size="11" font-family="JetBrains Mono">Exon 2</text>
+                  </g>
+                  <g id="exon-3">
+                    <rect x="238" y="28" width="72" height="26" rx="6" fill="#2d5f60" />
+                    <text x="274" y="45" text-anchor="middle" fill="#ffffff" font-size="11" font-family="JetBrains Mono">Exon 3</text>
+                  </g>
+                  <g id="exon-4">
+                    <rect id="exon-4-rect" x="342" y="28" width="90" height="26" rx="6" fill="#193f40" />
+                    <text id="exon-4-label" x="387" y="45" text-anchor="middle" fill="#ffffff" font-size="11" font-family="JetBrains Mono">Exon 4</text>
+                  </g>
+                  <rect id="prot-n" x="25" y="68" width="105" height="9" rx="4" fill="#2d5f60" />
+                  <rect id="prot-core" x="134" y="68" width="190" height="9" rx="4" fill="#193f40" />
+                  <rect id="prot-c" x="328" y="68" width="104" height="9" rx="4" fill="#2d5f60" />
+                </svg>
+
+                <p id="splice-caption" class="text-[14.5px] text-[#334040]">
+                  Reference isoform: canonical start site, spliced coding exons, and intact C-terminus.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" data-open-case="biosurfer"
+                        class="magnetic-btn px-5 py-2.5 rounded-full text-[15px] font-semibold bg-[#193f40] text-white hover:bg-[#2d5f60] cursor-pointer transition">
+                  Read case note →
+                </button>
+                <a href="https://genome.cshlp.org/content/35/4/1012" target="_blank" rel="noopener"
+                   class="px-5 py-2.5 rounded-full text-[15px] font-semibold bg-[#faf8f4] text-[#193f40] border border-[#193f40] hover:bg-[#193f40] hover:text-white transition">
+                  Paper ↗
+                </a>
+                <a href="https://github.com/sheynkman-lab/biosurfer" target="_blank" rel="noopener"
+                   class="px-4 py-2.5 rounded-full text-[15px] font-semibold text-[#193f40] hover:text-[#c25e3e] transition">
+                  GitHub ↗
+                </a>
+              </div>
             </div>
-        </div>
+
+            <div class="lg:col-span-5 artlist-3d-wrap">
+              <button id="open-biosurfer-modal" type="button"
+                      class="artlist-3d-frame group block w-full rounded-2xl overflow-hidden border border-[#dcd7cb] bg-[#faf8f4] p-3 shadow-xs cursor-zoom-in text-left">
+                <img src="/images/F1.large.jpg" alt="Biosurfer Pipeline Figure 1"
+                     class="w-full h-auto rounded-xl group-hover:scale-[1.015] transition duration-500" />
+                <span class="mt-3 px-1 flex items-center justify-between text-[13.5px] font-medium text-[#4a5858]">
+                  <span>Figure 1 &middot; Hybrid Alignment Architecture</span>
+                  <span class="text-[#193f40] font-semibold">Zoom ⤢</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- STACK CARD 02: BROAD INSTITUTE CARDIOMETABOLIC V2F + LIVE PWM SEQUENCE LOGO -->
+        <article class="stack-card surface-card lg:sticky lg:top-29 rounded-3xl p-7 sm:p-11">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="flex flex-wrap items-center gap-3 text-[13.5px] font-mono-code text-[#5c6b6b]">
+                <span class="px-3 py-1 rounded-full bg-[#193f40] text-white font-medium">02 &middot; Statistical &amp; Single-Cell Genomics</span>
+                <span>Claussnitzer Lab, Broad Institute</span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#141b1b] leading-tight">
+                Connecting non-coding GWAS variants to adipose transcription-factor networks
+              </h3>
+
+              <p class="text-[18px] text-[#334040] leading-[1.7]">
+                Most variants associated with type 2 diabetes, insulin resistance, and coronary artery disease sit in non-coding enhancers. I build cloud pipelines on Terra and FinnGen for genotyping, PRS, and LDSC heritability, and pair them with single-nucleus ATAC-seq to pinpoint which transcription-factor motifs those variants disrupt.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" data-open-case="cardiometabolic"
+                        class="magnetic-btn px-5 py-2.5 rounded-full text-[15px] font-semibold bg-[#193f40] text-white hover:bg-[#2d5f60] cursor-pointer transition">
+                  Read case note →
+                </button>
+                <a href="https://doi.org/10.1101/2025.11.18.689066" target="_blank" rel="noopener"
+                   class="px-5 py-2.5 rounded-full text-[15px] font-semibold bg-[#faf8f4] text-[#193f40] border border-[#193f40] hover:bg-[#193f40] hover:text-white transition">
+                  9p21.3 MTAP Preprint ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 artlist-3d-wrap">
+              <div class="artlist-3d-frame rounded-2xl bg-[#faf8f4] border border-[#e3dfd5] p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-code text-[12px] text-[#5c6b6b]">V2F Multi-Track Enhancer Assay</span>
+                  <div class="flex gap-1.5">
+                    <button type="button" data-v2f-allele="protective"
+                            class="v2f-allele-btn sim-btn active px-3 py-1 rounded-full text-[12.5px] font-semibold border border-[#d4cfc3] bg-white text-[#141b1b]">
+                      Protective (C)
+                    </button>
+                    <button type="button" data-v2f-allele="risk"
+                            class="v2f-allele-btn sim-btn px-3 py-1 rounded-full text-[12.5px] font-semibold border border-[#d4cfc3] bg-white text-[#141b1b]">
+                      Risk Allele (T)
+                    </button>
+                  </div>
+                </div>
+
+                <svg class="w-full h-48" viewBox="0 0 380 176" fill="none">
+                  <line x1="195" y1="14" x2="195" y2="160" stroke="#c25e3e" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65" />
+
+                  <text x="6" y="13" fill="#687676" font-size="9.5" font-family="JetBrains Mono">GWAS Fine-Mapping (-log10 P)</text>
+                  <line x1="6" y1="44" x2="374" y2="44" stroke="#e2ddd2" stroke-width="1" />
+                  <circle cx="46" cy="39" r="2.6" fill="#9aa8a6" />
+                  <circle cx="78" cy="36" r="2.6" fill="#9aa8a6" />
+                  <circle cx="114" cy="33" r="3" fill="#768886" />
+                  <circle cx="148" cy="27" r="3.2" fill="#2d5f60" />
+                  <circle cx="172" cy="24" r="3.2" fill="#2d5f60" />
+                  <circle cx="195" cy="17" r="8" fill="#c25e3e" class="snp-halo" />
+                  <circle id="v2f-lead-snp" cx="195" cy="17" r="4.5" fill="#c25e3e" />
+                  <circle cx="222" cy="28" r="3" fill="#2d5f60" />
+                  <circle cx="258" cy="35" r="2.6" fill="#9aa8a6" />
+                  <circle cx="298" cy="38" r="2.6" fill="#9aa8a6" />
+                  <circle cx="338" cy="40" r="2.6" fill="#9aa8a6" />
+
+                  <text x="6" y="59" fill="#687676" font-size="9.5" font-family="JetBrains Mono">Adipocyte snATAC-seq Chromatin Peak</text>
+                  <line x1="6" y1="104" x2="374" y2="104" stroke="#e2ddd2" stroke-width="1" />
+                  <path d="M 6 104 L 115 104 Q 195 91 275 104 L 374 104"
+                        stroke="#94a3a1" stroke-width="1.3" stroke-dasharray="3 3" fill="none" />
+                  <path id="v2f-atac-peak"
+                        d="M 6 104 L 70 104 Q 95 96 120 104 L 140 104 Q 195 56 250 104 L 275 104 Q 305 95 330 104 L 374 104"
+                        fill="rgba(25, 63, 64, 0.17)" stroke="#193f40" stroke-width="2.2" />
+
+                  <text x="6" y="120" fill="#687676" font-size="9.5" font-family="JetBrains Mono">TF Motif PWM (0–2.0 bits)</text>
+                  <line x1="85" y1="162" x2="305" y2="162" stroke="#d5d0c4" stroke-width="1.4" />
+
+                  <text x="110" y="160" text-anchor="middle" fill="#2d5f60" font-size="25" font-weight="800" font-family="JetBrains Mono">A</text>
+                  <text x="138" y="160" text-anchor="middle" fill="#193f40" font-size="31" font-weight="800" font-family="JetBrains Mono">G</text>
+                  <text x="166" y="160" text-anchor="middle" fill="#193f40" font-size="29" font-weight="800" font-family="JetBrains Mono">G</text>
+
+                  <g id="pwm-base-c" transform="translate(195, 160) scale(1, 1)">
+                    <text x="0" y="0" text-anchor="middle" fill="#193f40" font-size="34" font-weight="800" font-family="JetBrains Mono">C</text>
+                  </g>
+                  <g id="pwm-base-t" transform="translate(195, 160) scale(1, 0.22)" opacity="0">
+                    <text x="0" y="0" text-anchor="middle" fill="#c25e3e" font-size="34" font-weight="800" font-family="JetBrains Mono">T</text>
+                  </g>
+
+                  <text x="224" y="160" text-anchor="middle" fill="#193f40" font-size="28" font-weight="800" font-family="JetBrains Mono">C</text>
+                  <text x="252" y="160" text-anchor="middle" fill="#2d5f60" font-size="26" font-weight="800" font-family="JetBrains Mono">A</text>
+                  <text x="280" y="160" text-anchor="middle" fill="#687676" font-size="18" font-weight="800" font-family="JetBrains Mono">G</text>
+                </svg>
+
+                <p id="v2f-readout" class="text-[14px] text-[#334040] leading-snug">
+                  <strong class="text-[#193f40]">Protective C allele:</strong> high-information TF binding site stays intact, maintaining open adipocyte enhancer chromatin.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STACK CARD 03: LONG-READ METAGENOMICS + INTERACTIVE BANDAGE ASSEMBLY GRAPH -->
+        <article class="stack-card surface-card lg:sticky lg:top-34 rounded-3xl p-7 sm:p-11">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="flex flex-wrap items-center gap-3 text-[13.5px] font-mono-code text-[#5c6b6b]">
+                <span class="px-3 py-1 rounded-full bg-[#193f40] text-white font-medium">03 &middot; Long-Read Assembly &amp; Systems</span>
+                <span>Penn State &amp; UVA</span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#141b1b] leading-tight">
+                PacBio HiFi metagenome assembly, sQTL browser tracks &amp; k-mer data structures
+              </h3>
+
+              <p class="text-[18px] text-[#334040] leading-[1.7]">
+                For my M.S. thesis with Prof. Mingfu Shao, I built an automated HPC pipeline benchmarking <em>de novo</em> metagenome assemblers on PacBio HiFi reads across misassembly rate, completeness, and Bandage contig graphs — alongside C++ k-mer data-structure benchmarks on GRCh38.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" data-open-case="metagenomics"
+                        class="magnetic-btn px-5 py-2.5 rounded-full text-[15px] font-semibold bg-[#193f40] text-white hover:bg-[#2d5f60] cursor-pointer transition">
+                  Read case note →
+                </button>
+                <a href="https://github.com/Shao-Group/metagenome-analysis" target="_blank" rel="noopener"
+                   class="px-5 py-2.5 rounded-full text-[15px] font-semibold bg-[#faf8f4] text-[#193f40] border border-[#193f40] hover:bg-[#193f40] hover:text-white transition">
+                  Thesis GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 artlist-3d-wrap">
+              <div class="artlist-3d-frame rounded-2xl bg-[#faf8f4] border border-[#e3dfd5] p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono-code text-[12px] text-[#5c6b6b]">Bandage Metagenome Contig Graph</span>
+                  <div class="flex gap-1.5">
+                    <button type="button" data-assembly-mode="tangled"
+                            class="assembly-btn sim-btn px-3 py-1 rounded-full text-[12.5px] font-semibold border border-[#d4cfc3] bg-white text-[#141b1b]">
+                      Short-Read Tangled
+                    </button>
+                    <button type="button" data-assembly-mode="hifi"
+                            class="assembly-btn sim-btn active px-3 py-1 rounded-full text-[12.5px] font-semibold border border-[#d4cfc3] bg-white text-[#141b1b]">
+                      PacBio HiFi Resolved
+                    </button>
+                  </div>
+                </div>
+
+                <svg class="w-full h-40" viewBox="0 0 380 146" fill="none">
+                  <g id="assembly-tangle-group" opacity="0">
+                    <path d="M 145 73 C 145 24, 235 24, 235 73 C 235 122, 145 122, 145 73"
+                          stroke="#9aa8a6" stroke-width="4" stroke-dasharray="4 4" fill="none" />
+                    <rect x="148" y="59" width="84" height="28" rx="14" fill="#e5e1d7" stroke="#7d8c8a" stroke-width="2" />
+                    <text x="190" y="77" text-anchor="middle" fill="#334040" font-size="10" font-family="JetBrains Mono">Collapsed Repeat</text>
+                  </g>
+
+                  <path id="strain-a-path"
+                        d="M 24 44 C 95 44, 130 44, 190 44 C 250 44, 285 44, 356 44"
+                        stroke="#193f40" stroke-width="9" stroke-linecap="round" fill="none" />
+
+                  <path id="strain-b-path"
+                        d="M 24 102 C 95 102, 130 102, 190 102 C 250 102, 285 102, 356 102"
+                        stroke="#c25e3e" stroke-width="9" stroke-linecap="round" fill="none" />
+
+                  <g id="hifi-spanning-reads" opacity="1">
+                    <line x1="60" y1="28" x2="320" y2="28" stroke="#2d5f60" stroke-width="1.6" stroke-dasharray="10 4" />
+                    <line x1="55" y1="118" x2="325" y2="118" stroke="#c25e3e" stroke-width="1.6" stroke-dasharray="10 4" />
+                    <text x="190" y="21" text-anchor="middle" fill="#2d5f60" font-size="9.5" font-family="JetBrains Mono">Spanning PacBio HiFi Reads (&gt;15 kb)</text>
+                  </g>
+                </svg>
+
+                <p id="assembly-readout" class="text-[14px] text-[#334040] leading-snug">
+                  <strong class="text-[#193f40]">PacBio HiFi resolved:</strong> long high-accuracy reads span shared microbial repeats, phasing Strain A and Strain B into contiguous contigs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- VIEW B: COMPACT ENGINEERING ARCHIVE TABLE (ALL 6 PROJECTS) -->
+      <div id="work-index" class="hidden rounded-3xl bg-white border border-[#e3dfd5] overflow-hidden shadow-2xs">
+        <div id="work-index-rows" class="divide-y divide-[#eae6dc]"></div>
+      </div>
+
     </div>
+  </section>
 
-    <!-- Research & Publications Section -->
-    <div id="research-page" class="section research-page">
-        <h1>Research &amp; Publications</h1>
+  <!-- ==================== 4. LIVING DNA TRANSCRIPTION BUBBLE TRAJECTORY ==================== -->
+  <section id="places" class="relative z-10 bg-[#faf8f4] border-t border-[#e3dfd5] py-24 sm:py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flip-heading-wrap mb-12">
+        <h2 class="flip-heading text-3xl sm:text-5xl font-extrabold text-[#141b1b]">
+          Places that shaped the work
+        </h2>
+        <p class="mt-3 text-[18px] text-[#4a5858] max-w-2xl">
+          Click any locus (or drag the transcription bubble along the DNA double helix) to trace the path from Vellore to Cambridge.
+        </p>
+      </div>
 
-        <div class="research-stats">
-            <div class="stat-card">
-                <div class="stat-number" data-target="6">0</div>
-                <div class="stat-label">Peer-Reviewed Publications</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" data-target="5">0</div>
-                <div class="stat-label">Preprints &amp; Manuscripts in Progress</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" data-target="2">0</div>
-                <div class="stat-label">Conference Presentations</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" data-target="3">0</div>
-                <div class="stat-label">Biobank Platforms</div>
-            </div>
+      <div class="reveal-up rounded-3xl bg-white border border-[#e3dfd5] p-6 sm:p-10 shadow-2xs">
+        <div class="relative">
+          <div class="w-full h-36 sm:h-40 rounded-2xl bg-[#faf8f4] border border-[#eae6dc] overflow-hidden">
+            <canvas id="dna-helix-canvas"
+                    aria-label="Interactive DNA double helix with gliding transcription bubble connecting VIT, Penn State, UVA, and Broad Institute"
+                    class="w-full h-full block cursor-ew-resize"></canvas>
+          </div>
+
+          <div id="dna-stops-grid" class="mt-3 grid grid-cols-4 gap-1.5 sm:gap-4">
+            <button type="button" data-place-idx="0" class="place-stop-btn flex flex-col items-center text-center">
+              <span class="place-stop-codon">5′·ATG</span>
+              <span class="place-stop-title mt-2 font-bold text-[13px] sm:text-[15px] text-[#141b1b] leading-tight">Vellore &middot; VIT</span>
+              <span class="font-mono-code text-[11px] sm:text-[12.5px] text-[#687676] tabular-nums mt-0.5">2015–2019</span>
+            </button>
+
+            <button type="button" data-place-idx="1" class="place-stop-btn flex flex-col items-center text-center">
+              <span class="place-stop-codon">HiFi·CGA</span>
+              <span class="place-stop-title mt-2 font-bold text-[13px] sm:text-[15px] text-[#141b1b] leading-tight">Penn State</span>
+              <span class="font-mono-code text-[11px] sm:text-[12.5px] text-[#687676] tabular-nums mt-0.5">2019–2022</span>
+            </button>
+
+            <button type="button" data-place-idx="2" class="place-stop-btn flex flex-col items-center text-center">
+              <span class="place-stop-codon">sQTL·GTC</span>
+              <span class="place-stop-title mt-2 font-bold text-[13px] sm:text-[15px] text-[#141b1b] leading-tight">UVA Medicine</span>
+              <span class="font-mono-code text-[11px] sm:text-[12.5px] text-[#687676] tabular-nums mt-0.5">2022–2023</span>
+            </button>
+
+            <button type="button" data-place-idx="3" class="place-stop-btn is-active flex flex-col items-center text-center">
+              <span class="place-stop-codon">ATAC·3′</span>
+              <span class="place-stop-title mt-2 font-bold text-[13px] sm:text-[15px] text-[#141b1b] leading-tight">Broad Institute</span>
+              <span class="font-mono-code text-[11px] sm:text-[12.5px] text-[#687676] tabular-nums mt-0.5">2023–Present</span>
+            </button>
+          </div>
         </div>
 
-        <div class="research-interests">
-            <h2>Research Interests</h2>
-            <div class="interests-grid">
-                <span class="interest-tag">GWAS</span>
-                <span class="interest-tag">Polygenic Risk Scores</span>
-                <span class="interest-tag">LDSC Heritability</span>
-                <span class="interest-tag">Population Genetics</span>
-                <span class="interest-tag">Single-Cell ATAC-seq</span>
-                <span class="interest-tag">Cardiometabolic Disease Genetics</span>
-                <span class="interest-tag">Biobank-Scale Analysis</span>
-                <span class="interest-tag">Long-Read Proteogenomics</span>
+        <div class="mt-6 pt-8 border-t border-[#eae6dc]">
+          <div id="place-detail-card"></div>
+
+          <div class="mt-6 pt-5 border-t border-[#f0ece3] flex items-center justify-between text-[13.5px] text-[#5c6b6b]">
+            <span id="place-locus-code" class="font-mono-code text-[#193f40] tabular-nums">LOCUS 04/04 · CAMBRIDGE, MA</span>
+            <div class="flex items-center gap-2">
+              <button id="place-prev-btn" type="button"
+                      class="px-3.5 py-1.5 rounded-full border border-[#dcd7cb] bg-[#faf8f4] text-[#141b1b] hover:border-[#193f40] cursor-pointer transition">
+                ← 5′ Upstream
+              </button>
+              <button id="place-next-btn" type="button"
+                      class="px-3.5 py-1.5 rounded-full border border-[#dcd7cb] bg-[#faf8f4] text-[#141b1b] hover:border-[#193f40] cursor-pointer transition">
+                3′ Downstream →
+              </button>
             </div>
+          </div>
         </div>
 
-        <div class="research-interests">
-            <h2>Technical Skills</h2>
-            <div class="interests-grid">
-                <span class="interest-tag">Python</span>
-                <span class="interest-tag">R</span>
-                <span class="interest-tag">Bash</span>
-                <span class="interest-tag">SQL</span>
-                <span class="interest-tag">C / C++</span>
-                <span class="interest-tag">Nextflow</span>
-                <span class="interest-tag">Docker</span>
-                <span class="interest-tag">Git</span>
-                <span class="interest-tag">Terra</span>
-                <span class="interest-tag">Galaxy</span>
-                <span class="interest-tag">HPC Clusters</span>
-                <span class="interest-tag">Jupyter</span>
-            </div>
-        </div>
-
-        <div class="publications-section">
-            <h2>Publications &amp; Presentations</h2>
-
-            <div class="publication-card">
-                <div class="pub-year">2026</div>
-                <div class="pub-content">
-                    <h3>Genome-Wide Discovery Reveals Adipose-Specific and Systemic Regulators of Insulin Resistance</h3>
-                    <p class="pub-authors">Garcia-Ureña M, Toh PJY, Martinez RS, Kaalia R, <strong>Murali M</strong>, Dashti H, et al.</p>
-                    <p class="pub-journal">medRxiv (preprint) &middot; submitted to Nature Metabolism</p>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2025</div>
-                <div class="pub-content">
-                    <h3>Biosurfer for Systematic Tracking of Regulatory Mechanisms Leading to Protein Isoform Diversity</h3>
-                    <p class="pub-authors"><strong>Murali M</strong>, Saquing J, Lu S, Gao Z, Watts EF, Jordan B, Wakefield ZP, et al.</p>
-                    <p class="pub-journal">Genome Research, 35(4), 1012&ndash;1024</p>
-                    <div class="pub-links">
-                        <a href="https://genome.cshlp.org/content/35/4/1012.full.pdf" class="pub-link" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
-                        <a href="https://genome.cshlp.org/content/35/4/1012" class="pub-link" target="_blank"><i class="fas fa-external-link-alt"></i> Journal</a>
-                        <a href="https://github.com/sheynkman-lab/biosurfer" class="pub-link" target="_blank"><i class="fab fa-github"></i> Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2025</div>
-                <div class="pub-content">
-                    <h3>The 9p21.3 Coronary Artery Disease Risk Locus Modulates Vascular Cell-State Transitions via Enhancer-Driven Regulation of MTAP</h3>
-                    <p class="pub-authors">Audam TN, Schmandt B, Huang Y, Cho YB, <strong>Murali M</strong>, Kaalia R, Agrawal S, et al.</p>
-                    <p class="pub-journal">bioRxiv (preprint), 2025.11.18.689066</p>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1101/2025.11.18.689066" class="pub-link" target="_blank"><i class="fas fa-external-link-alt"></i> Preprint</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2025</div>
-                <div class="pub-content">
-                    <h3>Single-Nucleus DNA Accessibility Links Cardiometabolic Risk to Transcription-Factor Modules in the Adipose Lineages</h3>
-                    <p class="pub-authors"><strong>Murali M</strong>, Huang Y, Perez-Schindler J, Datta S, Min B, Kaalia R, Jones TR, Dashti H, Claussnitzer M.</p>
-                    <p class="pub-journal">American Society of Human Genetics (ASHG) Annual Meeting, Boston, MA &middot; Poster</p>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2024</div>
-                <div class="pub-content">
-                    <h3>Long-Read Proteogenomics to Connect Disease-Associated sQTLs to the Protein Isoform Effectors of Disease</h3>
-                    <p class="pub-authors">Abood A, Mesner LD, Jeffery ED, <strong>Murali M</strong>, Lehe M, Saquing J, Farber CR, et al.</p>
-                    <p class="pub-journal">American Journal of Human Genetics, 111(9), 1914&ndash;1931</p>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1016/j.ajhg.2024.07.003" class="pub-link" target="_blank"><i class="fas fa-external-link-alt"></i> Journal</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2024</div>
-                <div class="pub-content">
-                    <h3>Heritability Landscape of Cardiometabolic Diseases in Human Adipocytes</h3>
-                    <p class="pub-authors"><strong>Murali M</strong>, Huang Y, Datta S, Kaalia R, dosSantos F, Perez-Schindler J, Dashti H, Jones TR, Claussnitzer M.</p>
-                    <p class="pub-journal">Broad Institute Retreat, Cambridge, MA &middot; Poster</p>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2024</div>
-                <div class="pub-content">
-                    <h3>Could the Microbial-to-Host Cell Numbers in Healthy Multicellular Organisms Be Following the Golden Ratio?</h3>
-                    <p class="pub-authors"><strong>Murali M</strong>, Alka G.</p>
-                    <p class="pub-journal">Current Science, 126(8), 878&ndash;881</p>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2022</div>
-                <div class="pub-content">
-                    <h3>Characterization of Protein Isoform Diversity in Human Umbilical Vein Endothelial Cells via Long-Read Proteogenomics</h3>
-                    <p class="pub-authors">Mehlferber MM, Jeffery ED, Saquing J, Jordan BT, &hellip; <strong>Murali M</strong>, et al.</p>
-                    <p class="pub-journal">RNA Biology, 19(1), 1228&ndash;1243</p>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1080/15476286.2022.2141938" class="pub-link" target="_blank"><i class="fas fa-external-link-alt"></i> Journal</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2019</div>
-                <div class="pub-content">
-                    <h3>Data Analytics on IoT-Based Health Monitoring System</h3>
-                    <p class="pub-authors"><strong>Murali M</strong>, Bhargava M, Snehaa G, Anand A, Haque MA, Sarobin V.</p>
-                    <p class="pub-journal">International Journal of Recent Technology &amp; Engineering (Scopus-indexed), 8(1), 220&ndash;223</p>
-                </div>
-            </div>
-
-            <div class="publication-card">
-                <div class="pub-year">2019</div>
-                <div class="pub-content">
-                    <h3>Low-Cost Air Sensing System</h3>
-                    <p class="pub-authors">Sahoo B, Maharana A, <strong>Murali M</strong>, Shivani L, Suganya G, Premalatha M.</p>
-                    <p class="pub-journal">Proc. 3rd International Conference on Computing and Communications Technologies (ICCCT), IEEE</p>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1109/ICCCT2.2019.8824890" class="pub-link" target="_blank"><i class="fas fa-external-link-alt"></i> Journal</a>
-                    </div>
-                </div>
-            </div>
-
-            <p class="pub-note"><strong>Manuscripts in preparation (co-author):</strong> Eliasen AU, Thorsen J, Dashti H, et al., <em>Integration of genetic association and tissue-specific expression data reveals brain and non-brain genetic mechanisms of obesity</em> (with M. Claussnitzer, J. Hirschhorn) &middot; Díez-Obrero V, Svenstrup V, Smit RAJ, et al., <em>Multi-omic gene prioritization within body-mass-index loci provides molecular insight into their variant-to-function translation</em>.</p>
-        </div>
-
-        <div class="projects-section">
-            <h2>Selected Academic Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-dna"></i></div>
-                    <h3>Benchmarking De Novo Metagenome Assembly on Long-Read Data</h3>
-                    <p>M.S. thesis project: built an automated pipeline to benchmark de novo metagenome assemblers on long-read PacBio HiFi data by misassembly rate, assembly quality, and genome completeness, with contig visualization via Bandage on an HPC cluster. Advised by Prof. Mingfu Shao.</p>
-                    <div class="project-tags">
-                        <span class="tag">PacBio HiFi</span>
-                        <span class="tag">Metagenomics</span>
-                        <span class="tag">HPC</span>
-                    </div>
-                    <a href="https://github.com/Shao-Group/metagenome-analysis" class="project-link" target="_blank">View on GitHub <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-microscope"></i></div>
-                    <h3>FOXC1 Mouse Gene Regulation</h3>
-                    <p>Built a Galaxy pipeline for ChIP-exo and RNA-seq analysis to identify Forkhead Box C1 (FOXC1) binding sites in mouse stem-cell data and investigate regulation of the gene.</p>
-                    <div class="project-tags">
-                        <span class="tag">Galaxy</span>
-                        <span class="tag">ChIP-exo</span>
-                        <span class="tag">RNA-seq</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-code"></i></div>
-                    <h3>k-mer Counting Methods Using Different Data Structures</h3>
-                    <p>Benchmarked unordered map, suffix array, hash table, and Bloom filter implementations against the KMC 2 algorithm for k-mer counting on the human GRCh38 and <em>Staphylococcus aureus</em> genomes, comparing memory usage and runtime.</p>
-                    <div class="project-tags">
-                        <span class="tag">C++</span>
-                        <span class="tag">Data Structures</span>
-                        <span class="tag">Genomics</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- Projects Section -->
-    <div id="projects-page" class="section projects-page">
-        <h1>Projects</h1>
+  <!-- ==================== 5. AMBIENT LIPOCYTEPROFILER CONFOCAL CELL BACKDROP + SCHOLARSHIP ==================== -->
+  <div class="relative z-10 bg-[#faf8f4] pb-6 px-0 sm:px-4">
+    <section id="scholar" class="scholar-curtain relative bg-[#061114] text-white py-28 sm:py-36 px-6 overflow-hidden sm:rounded-[36px]">
+      <canvas id="lipocyte-bg-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+      <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_28%_42%,rgba(6,17,20,0.82)_0%,rgba(6,17,20,0.46)_58%,rgba(5,13,16,0.74)_100%)] pointer-events-none"></div>
 
-        <div class="project-showcase">
-            <!-- Project 1 -->
-            <div class="showcase-card">
-                <div class="showcase-figure">
-                    <img src="css/images/F1.large.jpg" alt="Biosurfer Pipeline Figure">
-                </div>
-                <div class="showcase-content">
-                    <h3>Biosurfer for systematic tracking of regulatory mechanisms leading to protein isoform diversity</h3>
-                    <p class="showcase-abstract">
-                        Biosurfer is a computational tool for comparing protein isoforms by tracking transcriptional, splicing, and translational variations that drive sequence differences. Analysis of 35K+ GENCODE protein pairs revealed that 70% of variable N-termini arise from alternative transcription start sites, while 72% of C-terminal changes involve frameshift-inducing splicing events. Available as a Python package.
-                    </p>
-                    <div class="showcase-links">
-                        <a href="https://genome.cshlp.org/content/35/4/1012.full.pdf" class="showcase-link" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
-                        <a href="https://genome.cshlp.org/content/35/4/1012" class="showcase-link" target="_blank"><i class="fas fa-external-link-alt"></i> Journal</a>
-                        <a href="https://github.com/sheynkman-lab/biosurfer" class="showcase-link" target="_blank"><i class="fab fa-github"></i> Code</a>
-                    </div>
-                </div>
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="flip-heading-wrap">
+              <h2 class="flip-heading text-3xl sm:text-5xl font-extrabold leading-[1.12] text-white">
+                Selected papers &amp; full archive
+              </h2>
             </div>
+            <p class="text-[18.5px] text-white/88 leading-[1.7]">
+              Rather than keeping a long bibliography here, my complete publication record — across <em>Genome Research</em>, <em>AJHG</em>, <em>RNA Biology</em>, <em>Current Science</em>, and ongoing cardiometabolic preprints — stays current on Google Scholar.
+            </p>
 
-            <!-- Project 2 -->
-            <div class="showcase-card">
-                <div class="showcase-figure">
-                    <i class="fas fa-dna showcase-icon"></i>
-                </div>
-                <div class="showcase-content">
-                    <h3>Statistical Genetics Pipelines for Cardiometabolic Disease Risk</h3>
-                    <p class="showcase-abstract">
-                        Built genotyping, polygenic risk score (PRS), and LDSC heritability pipelines on the Terra platform for the Claussnitzer Lab's in-house biobank, and developed a framework linking single-cell ATAC-seq data to transcription-factor motif disruption in adipose tissue &mdash; connecting GWAS variants to cardiometabolic disease mechanisms. Extended these methods to large-scale population-genetics analyses of the FinnGen biobank to study the shared genetic and epigenetic basis of type 2 diabetes.
-                    </p>
-                </div>
+            <div class="pt-2 flex flex-wrap gap-4">
+              <a href="https://scholar.google.com/citations?user=NHhlJkgAAAAJ&hl=en" target="_blank" rel="noopener"
+                 class="magnetic-btn inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#faf8f4] text-[#081719] text-[16px] font-bold shadow-xl hover:bg-white transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+                Google Scholar Profile ↗
+              </a>
+              <a href="/lab.html"
+                 class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-[#08181b]/75 backdrop-blur-md text-white border border-white/25 text-[15.5px] font-semibold hover:bg-white/20 transition">
+                Open Comp-Bio Lab ✦
+              </a>
             </div>
+          </div>
+
+          <div id="featured-papers" class="lg:col-span-6 space-y-4"></div>
         </div>
+
+        <div class="mt-24 pt-14 border-t border-white/15 flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div class="space-y-2">
+            <h3 class="text-2xl sm:text-3xl font-bold text-white">
+              Research collaborations, roles, or just hi.
+            </h3>
+            <button type="button" data-copy-email="mayankmurali12@gmail.com"
+                    class="text-lg sm:text-xl font-mono-code text-[#a9e4e6] hover:text-white underline decoration-white/30 underline-offset-4 cursor-pointer transition">
+              mayankmurali12@gmail.com
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 text-[15px] font-medium text-white/88">
+            <a href="/lab.html" class="hover:text-white transition">Comp-Bio Lab ✦</a>
+            <a href="https://www.linkedin.com/in/mayankmurali" target="_blank" rel="noopener" class="hover:text-white transition">LinkedIn ↗</a>
+            <a href="https://github.com/MayankMurali" target="_blank" rel="noopener" class="hover:text-white transition">GitHub ↗</a>
+            <a href="https://scholar.google.com/citations?user=NHhlJkgAAAAJ&hl=en" target="_blank" rel="noopener" class="hover:text-white transition">Scholar ↗</a>
+            <button type="button" data-open-cv-modal class="hover:text-white cursor-pointer transition">Request CV →</button>
+          </div>
+        </div>
+
+        <p class="mt-10 text-[13.5px] text-white/55">
+          &copy; 2026 Mayank Murali &middot; Cambridge, Massachusetts
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== OPTION 2: REQUEST FULL CV POPOVER MODAL ==================== -->
+  <div id="cv-request-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cv-modal-heading"
+       class="fixed inset-0 z-[115] hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4 sm:p-6">
+    <div class="cv-modal-card w-full max-w-lg rounded-3xl bg-[#faf8f4] text-[#141b1b] border border-[#dcd7cb] shadow-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono-code text-[12px] text-[#c25e3e]">CURRICULUM VITAE</span>
+          <h3 id="cv-modal-heading" class="mt-1 text-2xl font-extrabold text-[#141b1b]">
+            Request Full CV
+          </h3>
+        </div>
+        <button id="close-cv-modal" type="button"
+                class="px-3 py-1 rounded-full bg-[#eae6dc] text-[#141b1b] text-[13px] font-semibold hover:bg-[#193f40] hover:text-white cursor-pointer transition">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-[15.5px] text-[#334040] leading-relaxed">
+        To keep personal contact details off public scrapers, I don't host a raw PDF in this repository — I'm happy to share my current CV directly by email.
+      </p>
+
+      <div class="rounded-2xl bg-white border border-[#e3dfd5] p-4 space-y-2.5 text-[14px]">
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="font-bold text-[#141b1b]">Broad Institute of MIT &amp; Harvard</span>
+          <span class="font-mono-code text-[12px] text-[#5c6b6b] tabular-nums">2023–Present</span>
+        </div>
+        <p class="text-[#4a5858] text-[13.5px]">Computational Associate II &middot; Claussnitzer Lab</p>
+        <div class="pt-2 border-t border-[#f0ece3] flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[#4a5858]">
+          <span>UVA Sheynkman Lab (2022–23)</span>
+          <span>&middot;</span>
+          <span>M.S. CS, Penn State (2022)</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <span class="block font-mono-code text-[11.5px] text-[#5c6b6b]">INQUIRY CONTEXT:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-cv-topic="Role / Opportunity"
+                  class="cv-topic-btn sim-btn active px-3 py-1 rounded-full text-[12.5px] font-semibold border border-[#d4cfc3] bg-white text-[#141b1b]">
+            Role / Opportunity
+          </button>
+          <button type="button" data-cv-topic="Research Collaboration"
+                  class="cv-topic-btn sim-btn px-3 py-1 rounded-full text-[12.5px] font-semibold border border-[#d4cfc3] bg-white text-[#141b1b]">
+            Research Collaboration
+          </button>
+          <button type="button" data-cv-topic="Academic Inquiry"
+                  class="cv-topic-btn sim-btn px-3 py-1 rounded-full text-[12.5px] font-semibold border border-[#d4cfc3] bg-white text-[#141b1b]">
+            Academic Inquiry
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a id="cv-mailto-link"
+           href="mailto:mayankmurali12@gmail.com?subject=CV%20Request%20(Role%20%2F%20Opportunity)%20%E2%80%94%20Mayank%20Murali&body=Hi%20Mayank%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20request%20a%20copy%20of%20your%20full%20CV.%0A%0ABest%2C"
+           class="flex-1 min-w-[200px] text-center px-5 py-3 rounded-full bg-[#193f40] text-white text-[15px] font-semibold hover:bg-[#2d5f60] transition">
+          Request via Email App →
+        </a>
+        <button type="button" data-copy-email="mayankmurali12@gmail.com"
+                class="px-4 py-3 rounded-full bg-white border border-[#d4cfc3] text-[#193f40] text-[14px] font-semibold hover:border-[#193f40] cursor-pointer transition">
+          Copy Email
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-[#e8e4da] flex items-center justify-between text-[13.5px] text-[#5c6b6b]">
+        <span>Public records:</span>
+        <div class="flex items-center gap-4 font-semibold text-[#193f40]">
+          <a href="https://www.linkedin.com/in/mayankmurali" target="_blank" rel="noopener" class="hover:text-[#c25e3e] transition">LinkedIn ↗</a>
+          <a href="https://scholar.google.com/citations?user=NHhlJkgAAAAJ&hl=en" target="_blank" rel="noopener" class="hover:text-[#c25e3e] transition">Google Scholar ↗</a>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- Education Section -->
-    <div id="education-page" class="section education-page">
-        <h1>Education</h1>
-        <div class="education-card">
-            <img src="css/images/VIT_logo.svg" alt="VIT Logo">
-            <div class="education-card-content">
-                <h5>Vellore Institute of Technology</h5>
-                <p class="sub-header">B.Tech in Computer Science &amp; Engineering</p>
-                <p class="duration">2015 - 2019</p>
-                <p class="desc">Studied foundational computer science and engineering coursework &mdash; data structures, algorithms, DBMS, operating systems, computer architecture &mdash; alongside undergraduate research in applied IoT/ML systems.</p>
-                <ul>
-                    <li>Co-authored two peer-reviewed papers on IoT-based sensing and health-monitoring systems</li>
-                    <li>Executive member of the TEDx VIT Chennai organizing committee; project lead for Enactus VIT Chennai community-outreach initiatives (2017&ndash;2018)</li>
-                </ul>
-            </div>
-        </div>
+  <!-- ==================== SLIDE-OVER CASE STUDY DRAWER ==================== -->
+  <div id="case-drawer-backdrop" data-lenis-prevent
+       class="fixed inset-0 z-[105] hidden justify-end bg-black/50 backdrop-blur-xs">
+    <aside id="case-drawer-panel"
+           class="case-drawer-panel w-full max-w-2xl h-full bg-[#faf8f4] text-[#141b1b] shadow-2xl border-l border-[#dcd7cb] overflow-y-auto p-7 sm:p-11">
+      <div class="flex items-center justify-between pb-5 border-b border-[#e3dfd5]">
+        <span class="font-mono-code text-[13px] text-[#5c6b6b]">Research &amp; Engineering Case Note</span>
+        <button id="close-case-drawer" type="button"
+                class="px-3.5 py-1.5 rounded-full bg-[#193f40] text-white text-[13px] font-semibold cursor-pointer hover:bg-[#2d5f60] transition">
+          Close ✕
+        </button>
+      </div>
+      <div id="case-drawer-content" class="py-7 space-y-7"></div>
+    </aside>
+  </div>
 
-        <div class="education-card">
-            <img src="css/images/PSU_logo.svg" alt="Penn State Logo">
-            <div class="education-card-content">
-                <h5>Pennsylvania State University</h5>
-                <p class="sub-header">M.S. in Computer Science &middot; GPA 3.25/4.0</p>
-                <p class="duration">2019 - 2022</p>
-                <p class="desc">M.S. Thesis: benchmarked de novo metagenome assembly tools on long-read PacBio HiFi data, advised by Prof. Mingfu Shao.</p>
-                <ul>
-                    <li>Benchmarked long-read metagenome-assembly tools by misassembly rate, assembly quality, and genome completeness; automated assembly, evaluation, and contig visualization on an HPC cluster (<a href="https://github.com/Shao-Group/metagenome-analysis" target="_blank">thesis code on GitHub</a>)</li>
-                    <li>Coursework: Algorithm Design and Analysis, Computational Biology, Algorithms and Data Structures in Bioinformatics, Pattern Recognition and Machine Learning</li>
-                </ul>
-            </div>
-        </div>
+  <!-- Floating Cursor-Tracking Paper Insight Badge -->
+  <div id="paper-hover-badge"
+       class="fixed top-0 left-0 z-50 pointer-events-none opacity-0 transition-opacity duration-200 hidden md:block px-3.5 py-2 rounded-xl bg-[#faf8f4] text-[#081719] shadow-2xl border border-[#e3dfd5] text-[12.5px] font-mono-code">
+    Open paper ↗
+  </div>
+
+  <!-- Biosurfer Figure Lightbox -->
+  <div id="biosurfer-modal" data-lenis-prevent
+       class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4 sm:p-10">
+    <div class="relative max-w-5xl w-full max-h-[90vh] overflow-auto rounded-2xl bg-white p-4 shadow-2xl">
+      <button id="close-biosurfer-modal" type="button"
+              class="sticky top-2 float-right px-4 py-2 rounded-full bg-[#193f40] text-white text-sm font-semibold cursor-pointer">
+        Close ✕
+      </button>
+      <img src="/images/F1.large.jpg" alt="Biosurfer Pipeline Full Figure" class="w-full h-auto" />
     </div>
+  </div>
+
+  <!-- Tactile Copy-Email Toast -->
+  <div id="copy-toast"
+       class="fixed bottom-6 right-6 z-[125] pointer-events-none translate-y-6 opacity-0 transition-all duration-300 px-5 py-3 rounded-full bg-[#193f40] text-white text-[14px] font-medium shadow-xl border border-white/15">
+    Copied mayankmurali12@gmail.com to clipboard ✓
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

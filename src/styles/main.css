@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@layer base {
+  :root {
+    --forest: #193f40;
+    --forest-deep: #071316;
+    --forest-mid: #2d5f60;
+    --clay: #c25e3e;
+    --ink: #141b1b;
+    --body: #334040;
+    --muted: #5c6b6b;
+    --paper: #faf8f4;
+    --paper-warm: #f2efe8;
+    --line: #e3dfd5;
+    --panorama-w: clamp(980px, 132vh, 1480px);
+  }
+
+  html {
+    background-color: #ffffff;
+    color: var(--ink);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Prevent FOUC before GSAP SplitText runs */
+.hero-split {
+  visibility: hidden;
+}
+
+/* ==================== OPTION 1: 3D Z-AXIS CAMERA INTRO & DEPTH HANDOFF ==================== */
+.hero-depth-viewport {
+  perspective: 1300px;
+}
+
+.landing-depth-plate {
+  transform-origin: 50% 88%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.intro-mm-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.05rem;
+  border-radius: 9999px;
+  background-color: #193f40;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 12px 30px rgba(25, 63, 64, 0.18);
+  will-change: transform, opacity;
+}
+
+/* 3D perspective container for heading flip reveals */
+.flip-heading-wrap {
+  perspective: 900px;
+}
+
+.flip-heading {
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+/* Uncropped Pure-White Landing Panorama (bg.jpg) */
+@keyframes bg-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-1 * var(--panorama-w)), 0, 0);
+  }
+}
+
+.hero-panorama {
+  position: absolute;
+  inset: 0;
+  width: calc(3 * var(--panorama-w));
+  height: 100%;
+  background-image: url('/images/bg.jpg');
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: var(--panorama-w) auto;
+  mix-blend-mode: multiply;
+  animation: bg-scroll 60s linear infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --panorama-w: 920px;
+  }
+}
+
+/* Classic Circular Hero Buttons — Framer Gaussian Dock Magnification */
+.hero-icon-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #141b1b;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.hero-icon-link:focus-visible .hero-icon-circle {
+  outline: 2px solid #193f40;
+  outline-offset: 4px;
+}
+
+.hero-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  border: 2.5px solid #141b1b;
+  background-color: #ffffff;
+  color: #141b1b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(20, 27, 27, 0.06);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.hero-icon-link:hover .hero-icon-circle {
+  background-color: #193f40;
+  border-color: #193f40;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(25, 63, 64, 0.24);
+}
+
+.hero-icon-link:hover .hero-icon-label {
+  color: #193f40;
+}
+
+/* Surface Card with Radial Cursor Highlight */
+.surface-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 34px -16px rgba(20, 28, 28, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.surface-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    460px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    rgba(25, 63, 64, 0.055),
+    transparent 55%
+  );
+}
+
+/* 3D Perspective Tilt & Specular Light Glare Frame */
+.artlist-3d-wrap {
+  perspective: 1100px;
+}
+
+.artlist-3d-frame {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.artlist-3d-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 20;
+  opacity: var(--glare-alpha, 0);
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    320px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.52),
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+.artlist-3d-frame:hover {
+  box-shadow: 0 22px 44px -14px rgba(20, 35, 36, 0.16);
+}
+
+/* Dark Cinema Stage (Used in /lab.html 3D Force Atlas) */
+.cinema-stage {
+  background: radial-gradient(120% 100% at 50% 0%, #102629 0%, #071214 70%, #050d0f 100%);
+  box-shadow: 0 30px 70px -20px rgba(7, 18, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Interactive Simulator, CV Topic & View Switch Buttons */
+.sim-btn {
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sim-btn.active {
+  background-color: #193f40;
+  color: #ffffff;
+  border-color: #193f40;
+}
+
+/* Stationary HTML Locus Stop Buttons Below DNA Helix Canvas */
+.place-stop-btn {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 8px 6px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.place-stop-btn:hover {
+  background-color: #faf8f4;
+  border-color: #e3dfd5;
+}
+
+.place-stop-btn.is-active {
+  background-color: #fffaf6;
+  border-color: rgba(194, 94, 62, 0.35);
+}
+
+.place-stop-btn.is-active .place-stop-title {
+  color: #c25e3e;
+}
+
+.place-stop-codon {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background-color: #f2efe8;
+  color: #4f5e5e;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.place-stop-btn.is-active .place-stop-codon {
+  background-color: #c25e3e;
+  color: #ffffff;
+}
+
+/* Slide-Over Case Study Drawer Transition */
+.case-drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-drawer-open .case-drawer-panel {
+  transform: translateX(0);
+}
+
+/* Request Full CV Popover Card Transition */
+.cv-modal-card {
+  transform: translateY(14px) scale(0.97);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.cv-modal-open .cv-modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Subtle Pulse on Lead GWAS Variant */
+@keyframes snp-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0.12;
+  }
+}
+
+.snp-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: snp-pulse 2.4s ease-in-out infinite;
+}
